@@ -6,7 +6,7 @@ This repo is a snapshot of the lab as it stands in December 2026: what I built, 
 
 ## About me
 
-I'm Tyler Moen, an IT Analyst with a background in end-user support, device deployment and documentation. I have a degree in Cyber Defense from Hennepin Technical College and the ISC2 CC certification, and I'm currently studying for Network+. I came to IT from hospitality, so I care about explaining things clearly.
+I'm Tyler Moen, an IT Analyst with a background in end-user support, device deployment and documentation. I have a degree in Cyber Defense from Hennepin Technical College and the ISC2 CC certification and now Network+. I came to IT from hospitality, so I care about connecting with the people I work with and support regularly.
 
 [Website](https://tylermoen.com) · [GitHub](https://github.com/Neopect) · [LinkedIn](https://www.linkedin.com/in/tylerm-moen/)
 
