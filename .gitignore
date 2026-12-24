@@ -1,0 +1,12 @@
+.env*
+*.key
+*.pem
+**/data/
+**/config/
+**/pgdata/
+**/meili_data/
+**/vw-data/
+**/actual-data/
+**/pihole/
+.DS_Store
+.obsidian/

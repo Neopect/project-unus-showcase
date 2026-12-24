@@ -1,0 +1,45 @@
+services:
+  postgres:
+    container_name: linkwarden-postgres
+    image: postgres:16-alpine
+    env_file: .env
+    restart: always
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    networks:
+      - link-backend
+  
+  linkwarden:
+    container_name: linkwarden
+    env_file: .env
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/postgres
+    restart: always
+    image: ghcr.io/linkwarden/linkwarden:latest
+    # No published ports: Caddy reaches linkwarden:3000 over the proxy network
+    volumes:
+      - ./data:/data/data
+    depends_on:
+      - postgres
+      - meilisearch
+    networks:
+      - proxy
+      - link-backend
+
+  meilisearch:
+    container_name: linkwarden-meilisearch
+    image: getmeili/meilisearch:v1.13.3
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./meili_data:/meili_data
+    networks:
+      - link-backend
+
+
+networks:
+  proxy:
+    external: true
+  link-backend:
+    internal: true

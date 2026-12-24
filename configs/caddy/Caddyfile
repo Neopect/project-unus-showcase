@@ -1,0 +1,24 @@
+{
+    email {$ACME_EMAIL}
+}
+
+passwords.example.com {
+    tls {
+        dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+    }
+    reverse_proxy vaultwarden:80
+}
+
+budget.example.com {
+    tls {
+        dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+    }
+    reverse_proxy actual-budget:5006
+}
+
+links.example.com {
+    tls {
+        dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+    }
+    reverse_proxy linkwarden:3000
+}
